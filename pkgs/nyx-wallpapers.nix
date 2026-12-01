@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   passthru.locks = lib.mapAttrs (_: theme: path finalAttrs (theme.lock or theme.default)) sets;
   meta = {
     description = "Wallpapers for the Nyx themes";
-    homepage = "https://github.com/nyxos-project/nyx-wallpapers";
+    homepage = "https://github.com/design-nexus/nyx-wallpapers";
     license = lib.licenses.cc0;
     platforms = lib.platforms.all;
   };

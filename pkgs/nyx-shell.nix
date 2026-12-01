@@ -44,7 +44,7 @@ nyx.buildApp {
   '';
   meta = {
     description = "Nyx Shell Core and the Nyx.Shell Quickshell module";
-    homepage = "https://github.com/nyxos-project/nyx-shell";
+    homepage = "https://github.com/design-nexus/nyx-shell";
     mainProgram = "nyx-shell-core";
   };
 }

@@ -35,7 +35,7 @@ nyx.buildWorkspace {
   '';
   meta = {
     description = "NyxOS's System Manager, configuration layers and theme service";
-    homepage = "https://github.com/nyxos-project/nyx-system";
+    homepage = "https://github.com/design-nexus/nyx-system";
     mainProgram = "nyx-system";
   };
 }

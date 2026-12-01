@@ -17,7 +17,7 @@
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
   meta = {
     description = "NyxOS window decorations for Hyprland";
-    homepage = "https://github.com/nyxos-project/nyx-hyprland";
+    homepage = "https://github.com/design-nexus/nyx-hyprland";
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;
   };
