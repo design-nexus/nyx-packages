@@ -839,16 +839,16 @@
     "nyx-files": {
       "flake": false,
       "locked": {
-        "lastModified": 1794956684,
-        "narHash": "sha256-YyvEXDdRFZWEdWR9r6wRqnUGWL0aYWWXDRiG4dkvimo=",
+        "lastModified": 1796161686,
+        "narHash": "sha256-rCyhdns/rxjrCwDnh2cdgwAu/X1aemzoXRJ9stSkKv8=",
         "owner": "design-nexus",
-        "repo": "nyx-files-legacy",
-        "rev": "0e8e9c3368e3bf2ffaf626dfdd565b5b9525d1e5",
+        "repo": "nyx-files",
+        "rev": "f9235f67120cc4b76c1943d3c6c8fe936cec6a18",
         "type": "github"
       },
       "original": {
         "owner": "design-nexus",
-        "repo": "nyx-files-legacy",
+        "repo": "nyx-files",
         "type": "github"
       }
     },

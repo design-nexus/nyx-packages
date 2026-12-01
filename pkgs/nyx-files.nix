@@ -1,100 +1,95 @@
-# File manager (GPL-3.0-or-later) and its RAR helper, with the
-# org.freedesktop.FileManager1 D-Bus service.
+# File manager (MIT): a Qt Quick app over a Rust backend process, with its document reader,
+# preview renderer and RAR reader in libexec/nyx-files, the FileChooser portal and the
+# org.freedesktop.FileManager1 D-Bus service. The RAR reader is RarLab's UnRAR code
+# (crates/nyx-files-rar/LICENSE: free to use and redistribute), as legacy Files shipped it.
 {
   lib,
+  stdenv,
   nyx,
   src,
+  cmake,
+  ninja,
+  pkg-config,
+  qt6,
+  kdePackages,
   glib,
-  gtksourceview5,
-  poppler,
-  gst_all_1,
   bubblewrap,
-  xdg-utils,
-  coreutils,
-  bash,
-  ffmpeg,
-  ffmpegthumbnailer,
-  libraw,
-  squashfsTools,
-  git,
+  poppler-utils,
   fontconfig,
-  python3,
+  xdg-utils,
 }:
-nyx.buildApp {
+stdenv.mkDerivation {
   pname = "nyx-files";
-  # Its action manifest (nyx files …, Glimpse, the Assistant): lib installActions.
-  actions = [ "nyx-files" ];
+  version = nyx.version "0.1.0" src;
   inherit src;
-  # glib-compile-resources for the GResource bundle build.rs makes.
-  nativeBuildInputs = [ glib ];
+
+  cargoDeps = nyx.rustPlatform.importCargoLock (nyx.cargoLock src);
+
+  nativeBuildInputs = [
+    nyx.rustPlatform.cargoSetupHook
+    nyx.rustToolchain
+    cmake
+    ninja
+    pkg-config
+    qt6.wrapQtAppsHook
+    # lrelease for the plural forms.
+    qt6.qttools
+  ];
   buildInputs = [
-    gtksourceview5
-    poppler
-  ]
-  ++ (with gst_all_1; [
-    gstreamer
-    gst-plugins-base
-    gst-plugins-good
-    gst-plugins-bad
-    gst-libav
-  ]);
-
-  env = {
-    STRATA_BUILD_COMMIT = src.rev;
-    # Files resolves sandbox and MIME helpers only from trusted folders; a package
-    # embeds its own at build time.
-    STRATA_TRUSTED_COMMAND_PATH = lib.makeBinPath [
-      bubblewrap
-      xdg-utils
-      coreutils
-      bash
-    ];
-  };
-
-  # Thumbnails and previews; libraw's raw-identify and simple_dcraw read RAW photos
-  # (nixpkgs marks dcraw insecure).
-  runtimeInputs = [
-    ffmpeg
-    ffmpegthumbnailer
-    libraw
-    squashfsTools
-    git
-    fontconfig
+    qt6.qtbase
+    qt6.qtdeclarative
+    qt6.qtmultimedia
+    qt6.qtsvg
+    qt6.qtwayland
+    qt6.qtimageformats
+    kdePackages.syntax-highlighting
+    # Network locations go through GIO and gvfs.
+    glib
   ];
 
-  # The tests run the same helpers, and Python for scripted actions.
-  nativeCheckInputs = [
-    ffmpeg
-    ffmpegthumbnailer
-    libraw
-    squashfsTools
-    git
-    fontconfig
-    python3
+  # The app is app/CMakeLists.txt; cargo builds the helpers it installs.
+  cmakeDir = "../app";
+  cmakeFlags = [
+    "-DNYX_FILES_BUILD_TESTS=OFF"
+    "-DNYX_FILES_COMMIT=${src.shortRev or "dirty"}"
   ];
-  preCheck = ''
-    export HOME=$(mktemp -d)
+  # Its Cargo.toml asks for Rust 1.100; it builds with the Nyx toolchain (1.99.1) as it is.
+  preConfigure = ''
+    cargo build --release --offline --ignore-rust-version \
+      -p nyx-files-backend -p nyx-files-docs -p nyx-files-rar
+    cmakeFlagsArray+=("-DNYX_FILES_HELPERS_DIR=$PWD/target/release")
   '';
-  checkFlags = map (test: "--skip=${test}") (
-    lib.filter (line: line != "" && !lib.hasPrefix "#" line) (
-      lib.splitString "\n" (builtins.readFile ./nyx-files-skipped-tests.txt)
-    )
-  );
 
-  dbusServices = [ "data/io.github.design_nexus.nyx.Files.FileManager1.service" ];
-
-  # The FileChooser portal: the module makes it every app's Open and Save dialog.
   postInstall = ''
-    install -Dm644 data/portal/nyx_files.portal -t $out/share/xdg-desktop-portal/portals
-    service=$out/share/dbus-1/services/org.freedesktop.impl.portal.desktop.nyx_files.service
-    install -Dm644 data/portal/org.freedesktop.impl.portal.desktop.nyx_files.service.in "$service"
-    substituteInPlace "$service" --replace-fail @FILES_EXECUTABLE@ $out/bin/nyx-files
+    cmake --install . --component rar
+    # NyxOS ships Files as its file manager: "Show in folder" starts it.
+    install -Dm644 $src/packaging/dbus/org.freedesktop.FileManager1.service \
+      $out/share/dbus-1/services/io.github.design_nexus.nyx.Files.FileManager1.service
+    substituteInPlace $out/share/dbus-1/services/io.github.design_nexus.nyx.Files.FileManager1.service \
+      --replace-fail 'Exec=/usr/bin/nyx-files' "Exec=$out/bin/nyx-files"
   '';
+
+  # Previews are read in bubblewrap (PDFs by pdftoppm); fc-list finds fonts for diagrams;
+  # Settings › Integrations sets the folder handler with xdg-mime.
+  qtWrapperArgs = [
+    "--prefix PATH : ${
+      lib.makeBinPath [
+        bubblewrap
+        poppler-utils
+        fontconfig
+        xdg-utils
+      ]
+    }"
+  ];
+
+  # The repository's CI runs its Rust and Qt tests (and the RPM build) on every push.
+  doCheck = false;
 
   meta = {
     description = "File manager for the Nyx desktop";
     homepage = "https://github.com/design-nexus/nyx-files";
-    license = lib.licenses.gpl3Plus;
+    license = lib.licenses.mit;
     mainProgram = "nyx-files";
+    platforms = [ "x86_64-linux" ];
   };
 }
