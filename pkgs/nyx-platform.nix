@@ -1,7 +1,6 @@
-# nyx-platform from nyx-core: the desktop jobs Omarchy's omarchy-* scripts do (the Wi-Fi
-# band, connection details, speed test, captive-portal sign-in, DNS provider, restarting
-# Wi-Fi and Bluetooth, Taildrop), for NyxOS, with the scripts' arguments and output.
-# The Nyx apps run `nyx-platform JOB` where there's no omarchy-JOB. It runs nmcli, ip,
+# nyx-platform from nyx-core: NyxOS desktop jobs (Wi-Fi band, connection details, speed
+# test, captive-portal sign-in, DNS provider, restarting Wi-Fi and Bluetooth, Taildrop)
+# with stable arguments and output. Apps run `nyx-platform JOB`. It uses nmcli, ip,
 # ping (a setuid wrapper), curl and tailscale from the system's PATH.
 {
   nyx,
@@ -29,7 +28,7 @@ nyx.buildWorkspace {
     $out/bin/nyx-platform jobs > $out/share/nyx-platform/jobs
   '';
   meta = {
-    description = "Desktop jobs the same way on NyxOS and Omarchy";
+    description = "Desktop jobs for NyxOS (nmcli, Tailscale, display, power)";
     homepage = "https://github.com/design-nexus/nyx-core";
     mainProgram = "nyx-platform";
   };

@@ -146,11 +146,10 @@ Settings is built for NyxOS (`--features nyxos`): NyxOS's twelve categories, and
 system change through the Nyx System Manager (time and language, services and groups,
 software, updates and generations, boot and sign-in screens, the firewall, the lid and
 buttons, freeing space, people's accounts and passwords, drives and shares at startup)
-or, for printers, cups-pk-helper. Its root helper, Omarchy's way, isn't installed.
+or, for printers, cups-pk-helper. An Arch/pacman root helper is not installed.
 NyxOS's `hyprland.lua` loads `~/.config/hypr/settings.lua` (Settings' managed values)
-last, with the `require("hypr.settings")` line Settings looks for. Pages that run
-Omarchy's scripts (`omarchy-*`), pacman or Limine have nothing to run on NyxOS and stay
-out of its layout or show nothing.
+last, with the `require("hypr.settings")` line Settings looks for. Desktop jobs go
+through `nyx-platform`; Omarchy is not a supported target.
 
 ## nyx-store
 
