@@ -166,7 +166,7 @@
       flake = false;
     };
     nyx-files = {
-      url = "github:design-nexus/nyx-files";
+      url = "github:design-nexus/nyx-files-legacy";
       flake = false;
     };
     nyx-contacts = {

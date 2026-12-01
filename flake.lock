@@ -842,13 +842,13 @@
         "lastModified": 1794956684,
         "narHash": "sha256-YyvEXDdRFZWEdWR9r6wRqnUGWL0aYWWXDRiG4dkvimo=",
         "owner": "design-nexus",
-        "repo": "nyx-files",
+        "repo": "nyx-files-legacy",
         "rev": "0e8e9c3368e3bf2ffaf626dfdd565b5b9525d1e5",
         "type": "github"
       },
       "original": {
         "owner": "design-nexus",
-        "repo": "nyx-files",
+        "repo": "nyx-files-legacy",
         "type": "github"
       }
     },
