@@ -82,6 +82,19 @@ stdenv.mkDerivation {
     }"
   ];
 
+  # qttools is only lrelease: its plugins and QML stay out of the wrapper (and the closure).
+  preFixup = ''
+    kept=()
+    for ((i = 0; i < ''${#qtWrapperArgs[@]}; i++)); do
+      if [[ ''${qtWrapperArgs[i]} == --prefix && ''${qtWrapperArgs[i + 3]-} == ${qt6.qttools}/* ]]; then
+        i=$((i + 3))
+        continue
+      fi
+      kept+=("''${qtWrapperArgs[i]}")
+    done
+    qtWrapperArgs=("''${kept[@]}")
+  '';
+
   # The repository's CI runs its Rust and Qt tests (and the RPM build) on every push.
   doCheck = false;
 
