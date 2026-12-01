@@ -18,6 +18,7 @@
   ffmpeg_8,
   gtk3,
   libGL,
+  libpulseaudio,
   libXtst,
   libva,
   pciutils,
@@ -72,6 +73,7 @@ stdenv.mkDerivation {
     libva.out
     pciutils
     libGL
+    libpulseaudio
   ];
 
   appendRunpaths = [
@@ -131,7 +133,7 @@ stdenv.mkDerivation {
         mkdir -p "$out/bin"
         # The binary looks next to itself for omni.ja and libs.
         makeWrapper "$out/lib/${libName}/nyx-browser" "$out/bin/nyx-browser" \
-          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ ffmpeg_8 ]}" \
+          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ ffmpeg_8 libpulseaudio ]}" \
           --set MOZ_SYSTEM_DIR "$out/lib/mozilla" \
           --add-flags "--name=${appId}" \
           --add-flags "--class=${appId}"
