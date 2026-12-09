@@ -159,7 +159,10 @@ let
   };
 in
 {
-  imports = [ (import ./biometrics.nix self) ];
+  imports = [
+    (import ./biometrics.nix self)
+    ./nordvpn.nix
+  ];
 
   options.nyx = lib.mapAttrs (_: description: { enable = lib.mkEnableOption description; }) apps // {
     fastBuilds = lib.mkOption {
@@ -525,11 +528,11 @@ in
                     pkgs.coreutils
                   ]
                 }
-                nft list set inet nyx-trusted-net devices >/dev/null 2>&1 || exit 0
-                nft flush set inet nyx-trusted-net devices
+                nft list set inet nyx-trusted-net trusted_ifs >/dev/null 2>&1 || exit 0
+                nft flush set inet nyx-trusted-net trusted_ifs
                 ${trustedDevices}
                 trusted_devices | while read -r dev; do
-                  nft add element inet nyx-trusted-net devices "{ \"$dev\" }"
+                  nft add element inet nyx-trusted-net trusted_ifs "{ \"$dev\" }"
                 done
               ''
             else
@@ -588,17 +591,18 @@ in
           # nftables (Incus turns it on): a table of our own marks what arrives on a trusted
           # interface for these ports, and NixOS's firewall accepts what's marked. Its set
           # of interfaces is filled the same way, and again whenever the rules reload.
+          # `devices` and `mark` are nft keywords, so the set and chain can't use them.
           (lib.mkIf nftables {
             networking.nftables.tables.nyx-trusted-net = {
               family = "inet";
               content = ''
-                set devices {
+                set trusted_ifs {
                   type ifname
                 }
-                chain mark {
+                chain mark_trusted {
                   type filter hook input priority -10; policy accept;
-                  iifname @devices tcp dport { ${portList} } meta mark set meta mark | ${mark}
-                  iifname @devices udp dport { ${portList} } meta mark set meta mark | ${mark}
+                  iifname @trusted_ifs tcp dport { ${portList} } meta mark set meta mark | ${mark}
+                  iifname @trusted_ifs udp dport { ${portList} } meta mark set meta mark | ${mark}
                 }
               '';
             };
@@ -643,6 +647,23 @@ in
 
       (lib.mkIf cfg.maps.enable {
         services.geoclue2.enable = lib.mkDefault true;
+      })
+
+      # Files is every app's Open and Save dialog (its FileChooser portal); GTK's stays
+      # for the rest and as the fallback.
+      (lib.mkIf cfg.files.enable {
+        xdg.portal.extraPortals = [ nyxPkgs.nyx-files ];
+        xdg.portal.config.hyprland = {
+          default = lib.mkDefault [
+            "hyprland"
+            "gtk"
+          ];
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "nyx_files"
+            "hyprland"
+            "gtk"
+          ];
+        };
       })
 
       # Pulse shares live locations through GeoClue and keeps its database key in the

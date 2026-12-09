@@ -5,15 +5,21 @@
   nyx,
   src,
 }:
-nyx.buildApp {
-  pname = "nyx-welcome";
-  inherit src;
-  preCheck = nyx.privateBusPreCheck;
-  userUnits = [ "apps/welcome/data/nyx-welcome.service" ];
-  passthru.autostart."nyx-welcome" = "graphical-session.target";
-  meta = {
-    description = "NyxOS's setup after installation";
-    homepage = "https://github.com/design-nexus/nyx-welcome";
-    mainProgram = "nyx-welcome";
-  };
-}
+nyx.buildApp (
+  {
+    pname = "nyx-welcome";
+    inherit src;
+    preCheck = nyx.privateBusPreCheck;
+    userUnits = [ "apps/welcome/data/nyx-welcome.service" ];
+    passthru.autostart."nyx-welcome" = "graphical-session.target";
+    meta = {
+      description = "NyxOS's setup after installation";
+      homepage = "https://github.com/design-nexus/nyx-welcome";
+      mainProgram = "nyx-welcome";
+    };
+  }
+  // import ../lib/catalog-reader.nix {
+    inherit nyx src;
+    manifest = "apps/welcome/Cargo.toml";
+  }
+)

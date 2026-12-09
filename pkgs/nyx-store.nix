@@ -5,17 +5,23 @@
   nyx,
   src,
 }:
-nyx.buildApp {
-  pname = "nyx-store";
-  inherit src;
-  # The alpm crate links libalpm (16) whether or not pacman is used.
-  buildInputs = [ nyx.pacman_7_1 ];
-  postInstall = ''
-    rm $out/bin/nyx-store-helper
-  '';
-  meta = {
-    description = "Apps from the NyxOS catalog, nixpkgs and Flathub";
-    homepage = "https://github.com/design-nexus/nyx-store";
-    mainProgram = "nyx-store";
-  };
-}
+nyx.buildApp (
+  {
+    pname = "nyx-store";
+    inherit src;
+    # The alpm crate links libalpm (16) whether or not pacman is used.
+    buildInputs = [ nyx.pacman_7_1 ];
+    postInstall = ''
+      rm $out/bin/nyx-store-helper
+    '';
+    meta = {
+      description = "Apps from the NyxOS catalog, nixpkgs and Flathub";
+      homepage = "https://github.com/design-nexus/nyx-store";
+      mainProgram = "nyx-store";
+    };
+  }
+  // import ../lib/catalog-reader.nix {
+    inherit nyx src;
+    manifest = "apps/store/Cargo.toml";
+  }
+)
