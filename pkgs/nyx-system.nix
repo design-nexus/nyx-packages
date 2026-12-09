@@ -4,14 +4,24 @@
 {
   nyx,
   src,
+  lib,
   pkg-config,
+  makeWrapper,
   coreutils,
+  gnupg,
+  brightnessctl,
+  systemd,
+  pulseaudio,
+  util-linux,
   libxcrypt,
 }:
 nyx.buildWorkspace {
   pname = "nyx-system";
   inherit src;
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    pkg-config
+    makeWrapper
+  ];
   # nyx-recovery checks an administrator's password with crypt(3).
   buildInputs = [ libxcrypt ];
   postInstall = ''
@@ -32,6 +42,41 @@ nyx.buildWorkspace {
     Exec=${coreutils}/bin/false
     SystemdService=nyx-themed.service
     EOF
+    cat > $out/share/dbus-1/services/io.github.design_nexus.nyx.SettingsSync1.service <<EOF
+    [D-BUS Service]
+    Name=io.github.design_nexus.nyx.SettingsSync1
+    Exec=${coreutils}/bin/false
+    SystemdService=nyx-syncd.service
+    EOF
+    cat > $out/share/dbus-1/services/io.github.design_nexus.nyx.Automation1.service <<EOF
+    [D-BUS Service]
+    Name=io.github.design_nexus.nyx.Automation1
+    Exec=${coreutils}/bin/false
+    SystemdService=nyx-automationd.service
+    EOF
+    cat > $out/share/dbus-1/services/io.github.design_nexus.nyx.Config1.service <<EOF
+    [D-BUS Service]
+    Name=io.github.design_nexus.nyx.Config1
+    Exec=${coreutils}/bin/false
+    SystemdService=nyx-configd.service
+    EOF
+    cat > $out/share/dbus-1/services/io.github.design_nexus.nyx.SystemInfo1.service <<EOF
+    [D-BUS Service]
+    Name=io.github.design_nexus.nyx.SystemInfo1
+    Exec=${coreutils}/bin/false
+    SystemdService=nyx-sysinfod.service
+    EOF
+
+    wrapProgram $out/bin/nyx-syncd \
+      --prefix PATH : ${lib.makeBinPath [ gnupg coreutils ]}
+    wrapProgram $out/bin/nyx-powerd \
+      --prefix PATH : ${lib.makeBinPath [ brightnessctl ]}
+    wrapProgram $out/bin/nyx-automationd \
+      --prefix PATH : ${lib.makeBinPath [ systemd ]}
+    wrapProgram $out/bin/nyx-configd \
+      --prefix PATH : ${lib.makeBinPath [ systemd coreutils ]}
+    wrapProgram $out/bin/nyx-sysinfod \
+      --prefix PATH : ${lib.makeBinPath [ pulseaudio systemd coreutils util-linux ]}
   '';
   meta = {
     description = "NyxOS's System Manager, configuration layers and theme service";

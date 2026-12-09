@@ -121,7 +121,13 @@ let
     pamConfig: surface:
     let
       auth = pamConfig.rules.auth;
-      first = lib.min auth.unix.order (auth.unix-early.order or auth.unix.order);
+      first = lib.foldl' lib.min auth.unix.order (
+        map (n: auth.${n}.order or auth.unix.order) [
+          "unix-early"
+          "unix-oo7-early"
+          "oo7"
+        ]
+      );
       start = first - 100;
     in
     lib.listToAttrs (

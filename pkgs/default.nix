@@ -89,7 +89,6 @@ fromSource [
   "nyx-passwords"
   "nyx-pulse"
   "nyx-voice"
-  "nyx-glimpse"
   "nyx-notification-center"
   "nyx-dock"
   "nyx-control-center"
@@ -122,6 +121,11 @@ fromSource [
   nyx-chat = pkgs.callPackage ./nyx-chat.nix {
     inherit nyx;
     src = inputs.nyx-chat;
+    grim = screenGrim;
+  };
+  nyx-glimpse = pkgs.callPackage ./nyx-glimpse.nix {
+    inherit nyx;
+    src = inputs.nyx-glimpse;
     grim = screenGrim;
   };
   nyx-actions = pkgs.callPackage ./nyx-actions.nix {
@@ -197,6 +201,8 @@ fromSource [
   };
 
   nyx-theme = nyxTheme;
+
+  pam-oo7 = pkgs.callPackage ./pam-oo7.nix { };
 
   inherit (nyx)
     libical_4

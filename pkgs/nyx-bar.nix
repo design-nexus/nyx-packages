@@ -62,6 +62,8 @@ nyx.buildApp {
     "nyx-bar-updates"
     "-p"
     "nyx-bar-keepawake"
+    "-p"
+    "nyx-bar-indicators"
   ];
   buildInputs = [
     gtk4-layer-shell

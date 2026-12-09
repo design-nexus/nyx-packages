@@ -12,7 +12,21 @@
   "git+https://github.com/design-nexus/nyx-glimpse.git?rev=6f9f7325259bb05c2bc6a5eb1920ce6caed7aa82#6f9f7325259bb05c2bc6a5eb1920ce6caed7aa82": "sha256-uxrEpc4zI51yNi9eMNb0n/dfY/ZLWjbz3mRSwdhhJsE=",
   "git+https://github.com/design-nexus/nyx-passwords.git?rev=271eac96e166f1adceecc3e3c6c0dfde027ca522#271eac96e166f1adceecc3e3c6c0dfde027ca522": "sha256-qvUsV0SbYRIlGSmMgV0nZLi+y9a4gI2zmRzQT65kZzY=",
   "git+https://github.com/design-nexus/nyx-share.git?rev=9c0b1418af2296be13e2ec7c1de2e8e1c6a0341b#9c0b1418af2296be13e2ec7c1de2e8e1c6a0341b": "sha256-s+wPwACP7G0nD0WqoiOLLZ1NREDRrvdNID6jjrvx10U=",
-  "git+https://github.com/design-nexus/nyx-voice.git?rev=81fb1e556e40381e479e81fa1c1c32a372fa7fd8#81fb1e556e40381e479e81fa1c1c32a372fa7fd8": "sha256-+jRseiUbNYEmlRAhEX+mH4wysj4oc8AUpUZx+VDiVh0=",
   "git+https://github.com/design-nexus/nyx-shell.git?rev=a47b95353f3f11b8012fb2ce398296e1f3b12d9e#a47b95353f3f11b8012fb2ce398296e1f3b12d9e": "sha256-CkNmtsto7pCzVnrRwDAYum73lA3ISGYUfN7wV3l7e7Q=",
-  "git+https://github.com/design-nexus/nyx-system.git?rev=3f3c454cdf34cfce571a5ff3802a25817e9301f9#3f3c454cdf34cfce571a5ff3802a25817e9301f9": "sha256-aO6zzkKAAyAnLg4FI3cy9C2/svNSDPLqJ8IYq/6DoOQ="
+  "git+https://github.com/design-nexus/nyx-system.git?rev=3f3c454cdf34cfce571a5ff3802a25817e9301f9#3f3c454cdf34cfce571a5ff3802a25817e9301f9": "sha256-aO6zzkKAAyAnLg4FI3cy9C2/svNSDPLqJ8IYq/6DoOQ=",
+  "git+https://github.com/design-nexus/nyx-voice.git?rev=81fb1e556e40381e479e81fa1c1c32a372fa7fd8#81fb1e556e40381e479e81fa1c1c32a372fa7fd8": "sha256-+jRseiUbNYEmlRAhEX+mH4wysj4oc8AUpUZx+VDiVh0=",
+  "git+https://github.com/nyxos-project/nyx-accounts.git?rev=446c48debeeb2b6f0d6a81240b3bbe34e88fe3c5#446c48debeeb2b6f0d6a81240b3bbe34e88fe3c5": "sha256-Ck/aWGUue6IobFpzxSn2EVrNnCNpMVZI/TKkeyXQc2U=",
+  "git+https://github.com/nyxos-project/nyx-ai.git?rev=277b9a5b11fead7850bc8ce68ddc57f08c09f983#277b9a5b11fead7850bc8ce68ddc57f08c09f983": "sha256-ABoA89nbZFjZTeZDRconrhe9tQj+I4FCdeWpAraOTHo=",
+  "git+https://github.com/nyxos-project/nyx-biometrics.git?rev=637a5cbadf597fb888f6419d2a373ed4b04aafbb#637a5cbadf597fb888f6419d2a373ed4b04aafbb": "sha256-cRFkJSMPIXmYQlWwXICewn5myOW9Z4Q+nInqTMEckTo=",
+  "git+https://github.com/nyxos-project/nyx-cloud.git?rev=a65d14cce64bc0cbce1a8ecfa711fae8a0290835#a65d14cce64bc0cbce1a8ecfa711fae8a0290835": "sha256-8JujV6EWvTJ9ZbEhGWHVSl72AvEQr8C7JT7p/LdZtxc=",
+  "git+https://github.com/nyxos-project/nyx-core.git?rev=2e7937ebd156a1df7d92457f9a3b35aecfc22ac9#2e7937ebd156a1df7d92457f9a3b35aecfc22ac9": "sha256-8vJcot+L1m0XamZeN7JqmZzocvzkMYNVeku/9Gpxmn8=",
+  "git+https://github.com/nyxos-project/nyx-core.git?rev=344b15583175a0de74d8de1311cd528a6199da55#344b15583175a0de74d8de1311cd528a6199da55": "sha256-84Zo6hzq+JIQdC95iAqSgOok1r8s3HNOmnVyacdD+bY=",
+  "git+https://github.com/nyxos-project/nyx-core.git?rev=a258c315f056ac649586fdb55e98613056221411#a258c315f056ac649586fdb55e98613056221411": "sha256-EBu2wXRLiOmeiv0YnSbcGNIUIve+jwDT7FUdVAPMlXo=",
+  "git+https://github.com/nyxos-project/nyx-design.git?rev=914b14ec5574ca04cbb985b571cfbfb0a42aae15#914b14ec5574ca04cbb985b571cfbfb0a42aae15": "sha256-CRkY/mkDk9bKJ5kjpmyl8E56YS+ld73Mbx4XHG+nas4=",
+  "git+https://github.com/nyxos-project/nyx-glimpse.git?rev=6f9f7325259bb05c2bc6a5eb1920ce6caed7aa82#6f9f7325259bb05c2bc6a5eb1920ce6caed7aa82": "sha256-uxrEpc4zI51yNi9eMNb0n/dfY/ZLWjbz3mRSwdhhJsE=",
+  "git+https://github.com/nyxos-project/nyx-passwords.git?rev=271eac96e166f1adceecc3e3c6c0dfde027ca522#271eac96e166f1adceecc3e3c6c0dfde027ca522": "sha256-qvUsV0SbYRIlGSmMgV0nZLi+y9a4gI2zmRzQT65kZzY=",
+  "git+https://github.com/nyxos-project/nyx-share.git?rev=9c0b1418af2296be13e2ec7c1de2e8e1c6a0341b#9c0b1418af2296be13e2ec7c1de2e8e1c6a0341b": "sha256-s+wPwACP7G0nD0WqoiOLLZ1NREDRrvdNID6jjrvx10U=",
+  "git+https://github.com/nyxos-project/nyx-shell.git?rev=a47b95353f3f11b8012fb2ce398296e1f3b12d9e#a47b95353f3f11b8012fb2ce398296e1f3b12d9e": "sha256-CkNmtsto7pCzVnrRwDAYum73lA3ISGYUfN7wV3l7e7Q=",
+  "git+https://github.com/nyxos-project/nyx-system.git?rev=3f3c454cdf34cfce571a5ff3802a25817e9301f9#3f3c454cdf34cfce571a5ff3802a25817e9301f9": "sha256-aO6zzkKAAyAnLg4FI3cy9C2/svNSDPLqJ8IYq/6DoOQ=",
+  "git+https://github.com/nyxos-project/nyx-voice.git?rev=81fb1e556e40381e479e81fa1c1c32a372fa7fd8#81fb1e556e40381e479e81fa1c1c32a372fa7fd8": "sha256-+jRseiUbNYEmlRAhEX+mH4wysj4oc8AUpUZx+VDiVh0="
 }

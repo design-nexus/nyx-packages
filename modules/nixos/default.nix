@@ -156,20 +156,6 @@ let
     # Its D-Bus services and policies need no services.dbus.packages: NixOS reads the
     # system profile's share/dbus-1, and listing the package too made D-Bus find each
     # file twice and log an error for every one.
-    # Its action manifests (share/nyx/actions) for `nyx APP …`, Glimpse and Nyx
-    # Assistant, and the nyx command's part that reads them.
-    # And its Settings pages (share/nyx-settings/extensions), which Nyx Settings finds
-    # through XDG_DATA_DIRS.
-    environment.pathsToLink = [
-      "/share/nyx"
-      "/share/nyx-settings"
-    ];
-    # nyx-platform: the desktop jobs (Wi-Fi band, DNS, speed test, Taildrop, …) the Nyx
-    # apps ask Omarchy's scripts for elsewhere.
-    environment.systemPackages = [
-      nyxPkgs.nyx-actions
-      nyxPkgs.nyx-platform
-    ];
   };
 in
 {
@@ -253,6 +239,16 @@ in
         description = "Unfree packages the chosen acceleration needs.";
       };
     };
+    secrets.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = cfg.passwords.enable || cfg.pulse.enable || cfg.accounts.enable;
+      description = "Enable the oo7 Secret Service daemon and Secret portal.";
+    };
+    debugInfo.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Install debug symbols (.debug) for enabled Nyx applications.";
+    };
     system = {
       enable = lib.mkEnableOption ''
         the Nyx System Manager: validated, polkit-authorized changes to this system's
@@ -318,13 +314,25 @@ in
       # The Nyx apps' line tables (their `debug` outputs), so a crash's backtrace in
       # coredumpctl and the crash reports names functions and lines. Only theirs: the
       # whole system's debug outputs (environment.enableDebugInfo) would be gigabytes.
-      (lib.mkIf (enabledPackages != [ ]) {
+      (lib.mkIf (enabledPackages != [ ] && cfg.debugInfo.enable) {
         environment.systemPackages = map (p: p.debug) (lib.filter (p: p ? debug) enabledPackages);
         environment.pathsToLink = [ "/lib/debug" ];
         environment.variables.NIX_DEBUG_INFO_DIRS = [ "/run/current-system/sw/lib/debug" ];
         # systemd-coredump writes the backtrace when the crash happens.
         systemd.services."systemd-coredump@".environment.NIX_DEBUG_INFO_DIRS =
           "/run/current-system/sw/lib/debug";
+      })
+
+      (lib.mkIf (enabledPackages != [ ]) {
+        environment.pathsToLink = [
+          "/share/nyx"
+          "/share/nyx-settings"
+          "/share/nyx-platform"
+        ];
+        environment.systemPackages = [
+          nyxPkgs.nyx-actions
+          nyxPkgs.nyx-platform
+        ];
       })
 
       (lib.mkIf (enabledPackages != [ ] || cfg.biometrics.enable) {
@@ -371,8 +379,20 @@ in
 
         # Past its start limit the shell (bar, dock, launcher) stays down; say so and offer
         # to start it again. The Notification Center draws the pop-up, not the shell.
-        systemd.user.services.nyx-shell-core.unitConfig.OnFailure = [ "nyx-shell-failed.service" ];
-        systemd.user.services.nyx-shell-qs.unitConfig.OnFailure = [ "nyx-shell-failed.service" ];
+        systemd.user.services.nyx-shell-core = {
+          unitConfig.OnFailure = [ "nyx-shell-failed.service" ];
+          serviceConfig = {
+            OOMScoreAdjust = -500;
+            ManagedOOMPreference = "avoid";
+          };
+        };
+        systemd.user.services.nyx-shell-qs = {
+          unitConfig.OnFailure = [ "nyx-shell-failed.service" ];
+          serviceConfig = {
+            OOMScoreAdjust = -500;
+            ManagedOOMPreference = "avoid";
+          };
+        };
         systemd.user.services.nyx-shell-failed = {
           description = "Offer to restart Nyx Shell after it stopped";
           serviceConfig.Type = "oneshot";
@@ -451,7 +471,6 @@ in
         programs.firefox.nativeMessagingHosts.packages = [ nyxPkgs.nyx-passwords ];
         environment.etc."chromium/native-messaging-hosts/io.github.design_nexus.nyx.passwords.json".source =
           "${nyxPkgs.nyx-passwords}/etc/chromium/native-messaging-hosts/io.github.design_nexus.nyx.passwords.json";
-        services.gnome.gnome-keyring.enable = lib.mkDefault true;
       })
 
       # Browser reads MOZ_SYSTEM_DIR for its own host, and ~/.mozilla for others (Passwords).
@@ -630,7 +649,6 @@ in
       # Secret Service.
       (lib.mkIf cfg.pulse.enable {
         services.geoclue2.enable = lib.mkDefault true;
-        services.gnome.gnome-keyring.enable = lib.mkDefault true;
       })
 
       # At login the Assistant's settings, abilities and browser, search and voice assets are
@@ -737,7 +755,7 @@ in
           wantedBy = [ "default.target" ];
           unitConfig = {
             ConditionUser = "!@system";
-            ConditionPathExistsGlob = "%h/.nix-profile/share/applications/io.github.design_nexus.nyx.*";
+            ConditionPathExistsGlob = "%h/.nix-profile/share/applications/io.github.design_nexus.nyx.*|%h/.local/state/nix/profile/share/applications/io.github.design_nexus.nyx.*";
           };
           serviceConfig = {
             Type = "oneshot";
@@ -778,6 +796,8 @@ in
           unitConfig.ConditionUser = "!@system";
           # nix, flatpak, mise, uv and fwupdmgr, as the system and the person have them.
           path = [
+            "%h/.nix-profile"
+            "%h/.local/state/nix/profile"
             "/etc/profiles/per-user/%u"
             "/run/current-system/sw"
           ];
@@ -791,11 +811,124 @@ in
         systemd.user.timers.nyx-update-check = {
           description = "Check for NyxOS updates daily";
           wantedBy = [ "timers.target" ];
+          unitConfig.ConditionUser = "!@system";
           timerConfig = {
             OnStartupSec = "15min";
             OnUnitActiveSec = "1d";
             RandomizedDelaySec = "1h";
             Persistent = true;
+          };
+        };
+        systemd.user.services.nyx-syncd = {
+          description = "NyxOS encrypted Settings Sync";
+          unitConfig.ConditionUser = "!@system";
+          serviceConfig = {
+            Type = "dbus";
+            BusName = "io.github.design_nexus.nyx.SettingsSync1";
+            ExecStart = "${nyxPkgs.nyx-system}/bin/nyx-syncd";
+            NoNewPrivileges = true;
+            PrivateTmp = true;
+          };
+        };
+        systemd.user.services.nyx-automationd = {
+          description = "NyxOS declarative workflow automation";
+          wantedBy = [ "graphical-session.target" ];
+          partOf = [ "graphical-session.target" ];
+          after = [ "graphical-session.target" ];
+          unitConfig.ConditionUser = "!@system";
+          path = [ "/run/current-system/sw" ];
+          serviceConfig = {
+            Type = "dbus";
+            BusName = "io.github.design_nexus.nyx.Automation1";
+            ExecStart = "${nyxPkgs.nyx-system}/bin/nyx-automationd";
+            Restart = "on-failure";
+            RestartSec = 5;
+          };
+        };
+        systemd.user.services."nyx-automation@" = {
+          description = "Run NyxOS automation workflow %i";
+          unitConfig.ConditionUser = "!@system";
+          path = [
+            "/run/current-system/sw"
+            "%h/.nix-profile"
+            "%h/.local/state/nix/profile"
+          ];
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${nyxPkgs.nyx-system}/bin/nyx-system automation run %i --calendar --yes";
+          };
+        };
+        systemd.user.services.nyx-powerd = {
+          description = "NyxOS power profile, low-battery, and ambient-light monitor";
+          wantedBy = [ "graphical-session.target" ];
+          partOf = [ "graphical-session.target" ];
+          after = [ "graphical-session.target" ];
+          unitConfig.ConditionUser = "!@system";
+          serviceConfig = {
+            ExecStart = "${nyxPkgs.nyx-system}/bin/nyx-powerd";
+            Restart = "on-failure";
+            RestartSec = 5;
+            NoNewPrivileges = true;
+            PrivateTmp = true;
+          };
+        };
+        systemd.user.services.nyx-configd = {
+          description = "NyxOS unified Config1 settings coordinator";
+          wantedBy = [ "graphical-session.target" ];
+          partOf = [ "graphical-session.target" ];
+          after = [ "graphical-session.target" ];
+          unitConfig.ConditionUser = "!@system";
+          path = [ "/run/current-system/sw" ];
+          serviceConfig = {
+            Type = "dbus";
+            BusName = "io.github.design_nexus.nyx.Config1";
+            ExecStart = "${nyxPkgs.nyx-system}/bin/nyx-configd";
+            Restart = "on-failure";
+            RestartSec = 5;
+            NoNewPrivileges = true;
+            PrivateTmp = true;
+          };
+        };
+        systemd.user.services.nyx-sysinfod = {
+          description = "NyxOS system telemetry, health, diagnostics and desktop-page service";
+          unitConfig.ConditionUser = "!@system";
+          path = [
+            "/run/wrappers"
+            "%h/.nix-profile"
+            "%h/.local/state/nix/profile"
+            "/etc/profiles/per-user/%u"
+            "/run/current-system/sw"
+          ];
+          serviceConfig = {
+            Type = "dbus";
+            BusName = "io.github.design_nexus.nyx.SystemInfo1";
+            ExecStart = "${nyxPkgs.nyx-system}/bin/nyx-sysinfod";
+            Restart = "on-failure";
+            RestartSec = 5;
+            NoNewPrivileges = true;
+            PrivateTmp = true;
+          };
+        };
+        systemd.user.services.nyx-keep-awake = {
+          description = "Keep NyxOS awake (inhibit idle sleep)";
+          partOf = [ "graphical-session.target" ];
+          unitConfig.ConditionUser = "!@system";
+          serviceConfig = {
+            ExecStart = "${config.systemd.package}/bin/systemd-inhibit --what=idle --who=NyxOS --why=Keep-awake ${pkgs.coreutils}/bin/sleep infinity";
+          };
+        };
+        systemd.user.services.nyx-tailscale-receive = {
+          description = "Receive files sent over Taildrop into ~/Downloads";
+          partOf = [ "graphical-session.target" ];
+          unitConfig = {
+            ConditionUser = "!@system";
+            ConditionPathExists = "/run/current-system/sw/bin/tailscale";
+          };
+          path = [ "/run/current-system/sw" ];
+          serviceConfig = {
+            ExecStart = "/run/current-system/sw/bin/tailscale file get --loop %h/Downloads";
+            Restart = "on-failure";
+            RestartSec = 10;
           };
         };
       })
@@ -823,6 +956,7 @@ in
           wantedBy = [ "graphical-session.target" ];
           partOf = [ "graphical-session.target" ];
           after = [ "graphical-session.target" ];
+          unitConfig.ConditionUser = "!@system";
           serviceConfig = {
             ExecStart = "${nyxPkgs.nyx-prompt}/bin/nyx-prompt";
             Restart = "on-failure";
@@ -859,6 +993,8 @@ in
             BusName = "io.github.design_nexus.nyx.Theme";
             ExecStart = "${nyxPkgs.nyx-system}/bin/nyx-themed";
             Restart = "on-failure";
+            NoNewPrivileges = true;
+            PrivateTmp = true;
           };
         };
       })
@@ -905,6 +1041,10 @@ in
             "/etc/profiles/per-user/%u"
             "/run/current-system/sw"
           ];
+          serviceConfig = {
+            OOMScoreAdjust = 300;
+            ManagedOOMMemoryPressure = "kill";
+          };
         };
         hardware.graphics.enable = lib.mkDefault true;
       })
@@ -937,8 +1077,26 @@ in
 
       (lib.mkIf cfg.accounts.enable {
         environment.systemPackages = [ nyxPkgs.nyx-accounts ];
-        # Account credentials live in the Secret Service.
-        services.gnome.gnome-keyring.enable = lib.mkDefault true;
+      })
+
+      # Passwords, Pulse and Online Accounts keep credentials in the Secret Service (oo7).
+      (lib.mkIf cfg.secrets.enable {
+        environment.systemPackages = [
+          pkgs.oo7
+          pkgs.oo7-server
+          pkgs.oo7-portal
+        ];
+        systemd.packages = [
+          pkgs.oo7-server
+          pkgs.oo7-portal
+        ];
+        systemd.user.services.oo7-daemon = {
+          overrideStrategy = lib.mkDefault "asDropin";
+          wantedBy = [ "default.target" ];
+          unitConfig.ConditionUser = lib.mkDefault "!@system";
+        };
+        xdg.portal.extraPortals = [ pkgs.oo7-portal ];
+        xdg.portal.config.common."org.freedesktop.impl.portal.Secret" = lib.mkDefault [ "oo7-portal" ];
       })
     ]
   );
