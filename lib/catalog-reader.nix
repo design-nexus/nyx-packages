@@ -11,9 +11,15 @@ let
   hash = "sha256-u2F6mKf0mJ5LhtSg4sfDHRSYYbIV2nIOf66PB/RNFr0=";
   lock = nyx.cargoLock src;
   contents = builtins.readFile lock.lockFile;
-  patched = builtins.replaceStrings [ old ] [ new ] contents;
-  source = "git+https://github.com/design-nexus/nyx-system.git?rev=${old}#${old}";
-  packages = builtins.filter (p: (p.source or "") == source) (builtins.fromTOML contents).package;
+  patched = builtins.replaceStrings
+    [ old "https://github.com/nyxos-project/nyx-system.git" ]
+    [ new "https://github.com/design-nexus/nyx-system.git" ]
+    contents;
+  sources = [
+    "git+https://github.com/design-nexus/nyx-system.git?rev=${old}#${old}"
+    "git+https://github.com/nyxos-project/nyx-system.git?rev=${old}#${old}"
+  ];
+  packages = builtins.filter (p: builtins.elem (p.source or "") sources) (builtins.fromTOML contents).package;
 in
 if packages == [ ] then
   { }
@@ -31,6 +37,7 @@ else
         );
     };
     postPatch = ''
+      substituteInPlace Cargo.lock --replace-quiet https://github.com/nyxos-project/nyx-system.git https://github.com/design-nexus/nyx-system.git
       substituteInPlace Cargo.lock ${manifest} --replace-fail ${old} ${new}
       # The pinned theme crate uses nyx-config from the same Git workspace.
       substituteInPlace "$cargoDepsCopy/nyx-theme-core-0.2.0/Cargo.toml" \

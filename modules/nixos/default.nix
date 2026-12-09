@@ -443,7 +443,6 @@ in
           # watch misses.
           pathConfig = {
             PathChanged = [
-              "%h/.config/nyx"
               "%h/.config/nyx/themes"
               "%h/.local/share/icons/hicolor/scalable/apps"
               # The resolved theme every app reads, written after theme.toml changes.

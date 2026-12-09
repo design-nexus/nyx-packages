@@ -247,6 +247,23 @@ URLS
             done <<EOF
 $(find "$cargoDepsCopy" -name Cargo.toml -print)
 EOF
+            # Symmetric fix for workspace Cargo.toml files whose Dec-1 ownership commit
+            # switched URLs to design-nexus while Cargo.lock still vendors nyxos-project.
+            while IFS= read -r f; do
+              [ -n "$f" ] || continue
+              grep -q 'github.com/design-nexus/' "$f" || continue
+              while IFS= read -r url; do
+                [ -n "$url" ] || continue
+                twin="''${url/design-nexus/nyxos-project}"
+                if [ -f "$cfg" ] && ! grep -Fq "$url" "$cfg" && grep -Fq "$twin" "$cfg"; then
+                  sed -i "s|$url|$twin|g" "$f"
+                fi
+              done <<URLS
+$(grep -oE 'https://github.com/design-nexus/[^"]+' "$f" | sort -u)
+URLS
+            done <<EOF
+$(find . -path ./target -prune -o -name Cargo.toml -print)
+EOF
           fi
         '' + (args.postPatch or "");
       }

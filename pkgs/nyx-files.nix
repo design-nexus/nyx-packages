@@ -53,6 +53,12 @@ stdenv.mkDerivation {
     "-DNYX_FILES_BUILD_TESTS=OFF"
     "-DNYX_FILES_COMMIT=${src.shortRev or "dirty"}"
   ];
+  postPatch = ''
+    substituteInPlace app/src/main.cpp \
+      --replace-fail 'QGuiApplication::setDesktopFileName(QStringLiteral("nyx-files"));' \
+                     'QGuiApplication::setDesktopFileName(QStringLiteral("io.github.design_nexus.nyx.Files"));'
+  '';
+
   # Its Cargo.toml asks for Rust 1.100; it builds with the Nyx toolchain (1.99.1) as it is.
   preConfigure = ''
     cargo build --release --offline --ignore-rust-version \
@@ -62,6 +68,13 @@ stdenv.mkDerivation {
 
   postInstall = ''
     cmake --install . --component rar
+    # Align desktop ID, icon and WM class with the rest of the Nyx desktop (nyx-icons + dock.toml).
+    mv $out/share/applications/nyx-files.desktop \
+      $out/share/applications/io.github.design_nexus.nyx.Files.desktop
+    substituteInPlace $out/share/applications/io.github.design_nexus.nyx.Files.desktop \
+      --replace-fail 'Icon=nyx-files' 'Icon=io.github.design_nexus.nyx.Files' \
+      --replace-fail 'StartupWMClass=nyx-files' 'StartupWMClass=io.github.design_nexus.nyx.Files'
+    rm -f $out/share/icons/hicolor/scalable/apps/nyx-files.svg
     # NyxOS ships Files as its file manager: "Show in folder" starts it.
     install -Dm644 $src/packaging/dbus/org.freedesktop.FileManager1.service \
       $out/share/dbus-1/services/io.github.design_nexus.nyx.Files.FileManager1.service
