@@ -14,7 +14,7 @@ nyx.buildApp (
     passthru.autostart."nyx-welcome" = "graphical-session.target";
     meta = {
       description = "NyxOS's setup after installation";
-      homepage = "https://github.com/nyxos-project/nyx-welcome";
+      homepage = "https://github.com/design-nexus/nyx-welcome";
       mainProgram = "nyx-welcome";
     };
   }

@@ -20,7 +20,7 @@ nyx.buildApp {
   buildInputs = [ gtk4-layer-shell ];
   meta = {
     description = "Nyx Administrator Prompt: NyxOS's polkit authentication agent";
-    homepage = "https://github.com/nyxos-project/nyx-greeter";
+    homepage = "https://github.com/design-nexus/nyx-greeter";
     mainProgram = "nyx-prompt";
   };
 }

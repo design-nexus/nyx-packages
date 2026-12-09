@@ -50,7 +50,7 @@ nyx.buildApp {
   '';
   meta = {
     description = "Plugin widgets on the desktop, behind windows";
-    homepage = "https://github.com/nyxos-project/nyx-desktop-widgets";
+    homepage = "https://github.com/design-nexus/nyx-desktop-widgets";
     mainProgram = "nyx-desktop-widgets";
   };
 }

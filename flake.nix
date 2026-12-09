@@ -30,7 +30,7 @@
     };
     # The Nyx patch series for Hyprland (patches/<version>/), shared with the Arch build.
     nyx-hyprland = {
-      url = "github:nyxos-project/nyx-hyprland";
+      url = "github:design-nexus/nyx-hyprland";
       flake = false;
     };
 
@@ -50,11 +50,11 @@
       flake = false;
     };
     nyx-plymouth = {
-      url = "github:nyxos-project/nyx-plymouth";
+      url = "github:design-nexus/nyx-plymouth";
       flake = false;
     };
     nyx-greeter = {
-      url = "github:nyxos-project/nyx-greeter/dev/nocturne";
+      url = "github:design-nexus/nyx-greeter/dev/nocturne";
       flake = false;
     };
     nyx-accounts = {
@@ -246,11 +246,11 @@
       flake = false;
     };
     nyx-wallpapers = {
-      url = "github:nyxos-project/nyx-wallpapers";
+      url = "github:design-nexus/nyx-wallpapers";
       flake = false;
     };
     nyx-system = {
-      url = "github:nyxos-project/nyx-system";
+      url = "github:design-nexus/nyx-system";
       flake = false;
     };
     nyx-switcher = {
@@ -258,19 +258,19 @@
       flake = false;
     };
     nyx-shell = {
-      url = "github:nyxos-project/nyx-shell";
+      url = "github:design-nexus/nyx-shell";
       flake = false;
     };
     nyx-desktop-widgets = {
-      url = "github:nyxos-project/nyx-desktop-widgets";
+      url = "github:design-nexus/nyx-desktop-widgets";
       flake = false;
     };
     nyx-welcome = {
-      url = "github:nyxos-project/nyx-welcome";
+      url = "github:design-nexus/nyx-welcome";
       flake = false;
     };
     nyx-installer = {
-      url = "github:nyxos-project/nyx-installer";
+      url = "github:design-nexus/nyx-installer";
       flake = false;
     };
     umbra-icons = {

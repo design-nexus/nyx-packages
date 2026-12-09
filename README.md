@@ -1,6 +1,6 @@
 # nyx-packages
 
-Nix packages for the Nyx applications, built for [NyxOS](https://github.com/nyxos-project/nyxos).
+Nix packages for the Nyx applications, built for [NyxOS](https://github.com/design-nexus/nyxos).
 The applications stay in their own repositories under
 [design-nexus](https://github.com/design-nexus); this flake pins a revision of each,
 builds it reproducibly and runs its tests.
@@ -88,7 +88,7 @@ NixOS.
 ```nix
 {
   inputs.nyx-packages = {
-    url = "github:nyxos-project/nyx-packages";
+    url = "github:design-nexus/nyx-packages";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
@@ -99,8 +99,8 @@ NixOS.
 ```
 
 ```sh
-nix build github:nyxos-project/nyx-packages#nyx-fonts
-nix flake check github:nyxos-project/nyx-packages
+nix build github:design-nexus/nyx-packages#nyx-fonts
+nix flake check github:design-nexus/nyx-packages
 ```
 
 ## Builds
@@ -142,5 +142,5 @@ binary cache; `stable` requires a passing `ci` check, and moves only through nyx
 ## Compatibility
 
 Applications are added only after the audit in
-[nyxos/docs/audit](https://github.com/nyxos-project/nyxos/tree/main/docs/audit).
+[nyxos/docs/audit](https://github.com/design-nexus/nyxos/tree/main/docs/audit).
 Known blockers are in [docs/compatibility.md](docs/compatibility.md).

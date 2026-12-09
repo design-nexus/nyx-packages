@@ -28,7 +28,7 @@ nyx.buildApp {
   ];
   meta = {
     description = "Nyx Locker: the NyxOS lock screen";
-    homepage = "https://github.com/nyxos-project/nyx-greeter";
+    homepage = "https://github.com/design-nexus/nyx-greeter";
     mainProgram = "nyx-locker";
   };
 }

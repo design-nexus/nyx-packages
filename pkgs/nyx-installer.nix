@@ -31,7 +31,7 @@ nyx.buildApp {
   ];
   meta = {
     description = "NyxOS's installer";
-    homepage = "https://github.com/nyxos-project/nyx-installer";
+    homepage = "https://github.com/design-nexus/nyx-installer";
     mainProgram = "nyx-installer";
   };
 }

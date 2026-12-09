@@ -775,11 +775,11 @@
     "nyx-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1795029669,
-        "narHash": "sha256-84Zo6hzq+JIQdC95iAqSgOok1r8s3HNOmnVyacdD+bY=",
+        "lastModified": 1796155746,
+        "narHash": "sha256-WeX1qCLkl0aTux/DHVzal7xkF58ykrnupOtJjwR8exA=",
         "owner": "design-nexus",
         "repo": "nyx-core",
-        "rev": "344b15583175a0de74d8de1311cd528a6199da55",
+        "rev": "fdd8378f3b4d866fcae5bfed775ce390d711a563",
         "type": "github"
       },
       "original": {
@@ -809,13 +809,13 @@
       "locked": {
         "lastModified": 1794894828,
         "narHash": "sha256-B+UgRCZevSR+Cgu9MlalpO1EOvCy1gZ9XhKJ1Ag9gHE=",
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-desktop-widgets",
         "rev": "c3893e2309b2c18bb95540bf99e7d99b533d12c7",
         "type": "github"
       },
       "original": {
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-desktop-widgets",
         "type": "github"
       }
@@ -905,13 +905,13 @@
       "locked": {
         "lastModified": 1795061332,
         "narHash": "sha256-0vCjT4qXd0cfBuptpyqBgzp7AQJGaBF5XVkuHe2jBuE=",
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-greeter",
         "rev": "820de27e90a1b4a92fa2a708034fe273ccfba205",
         "type": "github"
       },
       "original": {
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "ref": "dev/nocturne",
         "repo": "nyx-greeter",
         "type": "github"
@@ -938,13 +938,13 @@
       "locked": {
         "lastModified": 1794944716,
         "narHash": "sha256-wFSSknfWGlbb5m8gJGy7xbC25sSUH1sPRigQ1EC9FsE=",
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-hyprland",
         "rev": "b603f3515f6685c6e7efebc16e250577b15e74ad",
         "type": "github"
       },
       "original": {
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-hyprland",
         "type": "github"
       }
@@ -954,13 +954,13 @@
       "locked": {
         "lastModified": 1794987465,
         "narHash": "sha256-PXwKwyDZCwHUBomPjlOfY9CovpeD38fWa5fpcuAksNE=",
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-installer",
         "rev": "355999015dd20ed851316a4138fa262d31e15ff3",
         "type": "github"
       },
       "original": {
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-installer",
         "type": "github"
       }
@@ -1178,13 +1178,13 @@
       "locked": {
         "lastModified": 1794452557,
         "narHash": "sha256-ewHGJxgGdIwpZgeYp7xGrBsaoOnYSyafJYK7QQc8nfI=",
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-plymouth",
         "rev": "2c5a1822ce82a2add90fab66efe24de4e2c0391e",
         "type": "github"
       },
       "original": {
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-plymouth",
         "type": "github"
       }
@@ -1259,13 +1259,13 @@
       "locked": {
         "lastModified": 1794948741,
         "narHash": "sha256-K+uRNC/J6DXnzW8WTVZUKrhX20sHyN0sUY05lMMDgmc=",
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-shell",
         "rev": "4b6c90e6c9369c5c94ea4f860a6cbfe9215c3a99",
         "type": "github"
       },
       "original": {
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-shell",
         "type": "github"
       }
@@ -1307,13 +1307,13 @@
       "locked": {
         "lastModified": 1795030476,
         "narHash": "sha256-S5ZGMkGMkmWry4CNgVS3fa9+VIS5CB8D6IBlYHl4OXQ=",
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-system",
         "rev": "305d4bdc1cfdf6132848fd07e8797d972490e804",
         "type": "github"
       },
       "original": {
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-system",
         "type": "github"
       }
@@ -1387,13 +1387,13 @@
       "locked": {
         "lastModified": 1794911866,
         "narHash": "sha256-RosWIBzSvb4lyoyAJTxwAopYz+GNEhIo+dtG+mipGbs=",
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-wallpapers",
         "rev": "80c0638e392b5430fb0cdd33da85e6b6d2768fab",
         "type": "github"
       },
       "original": {
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-wallpapers",
         "type": "github"
       }
@@ -1419,13 +1419,13 @@
       "locked": {
         "lastModified": 1794987616,
         "narHash": "sha256-RiIENobCqEDWfQQlc+WxlffPMse1qENcRthK4KmuA24=",
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-welcome",
         "rev": "99348be97d23bae57e7bc2561261c462c211510a",
         "type": "github"
       },
       "original": {
-        "owner": "nyxos-project",
+        "owner": "design-nexus",
         "repo": "nyx-welcome",
         "type": "github"
       }

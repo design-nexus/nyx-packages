@@ -12,7 +12,7 @@ let
   lock = nyx.cargoLock src;
   contents = builtins.readFile lock.lockFile;
   patched = builtins.replaceStrings [ old ] [ new ] contents;
-  source = "git+https://github.com/nyxos-project/nyx-system.git?rev=${old}#${old}";
+  source = "git+https://github.com/design-nexus/nyx-system.git?rev=${old}#${old}";
   packages = builtins.filter (p: (p.source or "") == source) (builtins.fromTOML contents).package;
 in
 if packages == [ ] then

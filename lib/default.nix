@@ -214,6 +214,41 @@ rec {
           platforms = [ "x86_64-linux" ];
         }
         // (args.meta or { });
+        # Older pinned crates still name github.com/nyxos-project in nested
+        # Cargo.toml files. Only rewrite when the design-nexus URL is already a
+        # vendored source replacement (present in .cargo/config.toml); otherwise
+        # leave nyxos-project alone so path-unified deps (e.g. nyx-config) keep working.
+        postPatch = ''
+          if [ -n "''${cargoDepsCopy:-}" ]; then
+            cfg="$PWD/.cargo/config.toml"
+            [ -f "$cfg" ] || cfg="$cargoDepsCopy/.cargo/config.toml"
+            while IFS= read -r f; do
+              [ -n "$f" ] || continue
+              grep -q 'github.com/nyxos-project/' "$f" || continue
+              # Collect nyxos-project git URLs in this manifest and rewrite only
+              # those whose design-nexus twin is already vendored.
+              changed=0
+              while IFS= read -r url; do
+                [ -n "$url" ] || continue
+                twin="''${url/nyxos-project/design-nexus}"
+                if [ -f "$cfg" ] && grep -Fq "$twin" "$cfg"; then
+                  sed -i "s|$url|$twin|g" "$f"
+                  changed=1
+                fi
+              done <<URLS
+$(grep -oE 'https://github.com/nyxos-project/[^"]+' "$f" | sort -u)
+URLS
+              if [ "$changed" = 1 ]; then
+                csum="$(dirname "$f")/.cargo-checksum.json"
+                if [ -f "$csum" ]; then
+                  sed -i -e 's/,"Cargo.toml":"[^"]*"//g' -e 's/"Cargo.toml":"[^"]*",//g' "$csum"
+                fi
+              fi
+            done <<EOF
+$(find "$cargoDepsCopy" -name Cargo.toml -print)
+EOF
+          fi
+        '' + (args.postPatch or "");
       }
       // removeAttrs args [
         "baseVersion"
@@ -222,6 +257,7 @@ rec {
         "userUnits"
         "dbusServices"
         "actions"
+        "postPatch"
       ]
       // {
         postInstall =
