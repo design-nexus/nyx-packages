@@ -1304,11 +1304,11 @@
     "nyx-system": {
       "flake": false,
       "locked": {
-        "lastModified": 1796812655,
-        "narHash": "sha256-T6iE9MeqjEdnqnGDRcD3vCrnS58+sLtMCvwoz3VUrLA=",
+        "lastModified": 1796834912,
+        "narHash": "sha256-s0qP2jMYdjNTMWkVG9yUNZxNVIzcm4fJnlcktZz6BDc=",
         "owner": "design-nexus",
         "repo": "nyx-system",
-        "rev": "655cd29e63ba2861049eea3fe0e41f1e5133e7fa",
+        "rev": "6f9b6866015bd8380bc5c1c94b666de7100a8c98",
         "type": "github"
       },
       "original": {

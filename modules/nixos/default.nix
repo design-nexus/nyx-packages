@@ -931,28 +931,6 @@ in
             PrivateTmp = true;
           };
         };
-        systemd.user.services.nyx-keep-awake = {
-          description = "Keep NyxOS awake (inhibit idle sleep)";
-          partOf = [ "graphical-session.target" ];
-          unitConfig.ConditionUser = "!@system";
-          serviceConfig = {
-            ExecStart = "${config.systemd.package}/bin/systemd-inhibit --what=idle --who=NyxOS --why=Keep-awake ${pkgs.coreutils}/bin/sleep infinity";
-          };
-        };
-        systemd.user.services.nyx-tailscale-receive = {
-          description = "Receive files sent over Taildrop into ~/Downloads";
-          partOf = [ "graphical-session.target" ];
-          unitConfig = {
-            ConditionUser = "!@system";
-            ConditionPathExists = "/run/current-system/sw/bin/tailscale";
-          };
-          path = [ "/run/current-system/sw" ];
-          serviceConfig = {
-            ExecStart = "/run/current-system/sw/bin/tailscale file get --loop %h/Downloads";
-            Restart = "on-failure";
-            RestartSec = 10;
-          };
-        };
       })
 
       (lib.mkIf cfg.locker.enable {
