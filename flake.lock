@@ -486,11 +486,11 @@
     "nyx-accounts": {
       "flake": false,
       "locked": {
-        "lastModified": 1794955740,
-        "narHash": "sha256-Ck/aWGUue6IobFpzxSn2EVrNnCNpMVZI/TKkeyXQc2U=",
+        "lastModified": 1796812606,
+        "narHash": "sha256-eclPrAcWJtaRs34mhcuaneP6lqxQh3Nr07HrtLiJOes=",
         "owner": "design-nexus",
         "repo": "nyx-accounts",
-        "rev": "446c48debeeb2b6f0d6a81240b3bbe34e88fe3c5",
+        "rev": "8c1eb2157525d57815314728c3adfc171bbaaa06",
         "type": "github"
       },
       "original": {
@@ -582,11 +582,11 @@
     "nyx-backup": {
       "flake": false,
       "locked": {
-        "lastModified": 1794948357,
-        "narHash": "sha256-yjQU9bJIGpsGzl9ggqpMQpoiqCEcSgomF0Z118XYnQM=",
+        "lastModified": 1796812604,
+        "narHash": "sha256-rFfFd+IkSR/Jm2S2mEEztp5j46QAdchkPj76EMFVNkE=",
         "owner": "design-nexus",
         "repo": "nyx-backup",
-        "rev": "612fab9786f554e3bf5c1d05b16bcc517aab622a",
+        "rev": "6f630566b0302ef5e9dd1ddb07671ff6d738ccc4",
         "type": "github"
       },
       "original": {
@@ -598,11 +598,11 @@
     "nyx-bar": {
       "flake": false,
       "locked": {
-        "lastModified": 1794948351,
-        "narHash": "sha256-cjejPO4zcQqEEsPfiCPgloDshqLDua9dchofT8OJBd4=",
+        "lastModified": 1796812979,
+        "narHash": "sha256-n93SknjcAh/tb1N91IpAXEo/XVnJfzaRz8iuJojEVZ8=",
         "owner": "design-nexus",
         "repo": "nyx-bar",
-        "rev": "2ba4874eed2fe7236bc816ccb6a5fa240704392b",
+        "rev": "158e35aafd760cb30565c4e63479a6288fb7ee16",
         "type": "github"
       },
       "original": {
@@ -614,15 +614,16 @@
     "nyx-biometrics": {
       "flake": false,
       "locked": {
-        "lastModified": 1794948297,
-        "narHash": "sha256-7C0odw6GsjINmTZNeBmeHJs8GOb6Hjwy+Md/oYS/wss=",
+        "lastModified": 1795059307,
+        "narHash": "sha256-F9PsmD213fFUaNzdU+TkJZSCdVrAa8Ec77M4tu6eO3U=",
         "owner": "design-nexus",
         "repo": "nyx-biometrics",
-        "rev": "d2b7fa416336f6630c2ce76c1b2688d49c83e113",
+        "rev": "77a419e10c93dfa2a50fb94d5031ab750363ce10",
         "type": "github"
       },
       "original": {
         "owner": "design-nexus",
+        "ref": "dev/nocturne",
         "repo": "nyx-biometrics",
         "type": "github"
       }
@@ -758,11 +759,11 @@
     "nyx-control-center": {
       "flake": false,
       "locked": {
-        "lastModified": 1795029725,
-        "narHash": "sha256-aefa56jUROmZTcfiydVc9fYtCEFmKtW7kwzg2fZPg4U=",
+        "lastModified": 1796812620,
+        "narHash": "sha256-pr25l7L6+EcJnPzf+iJBQEh+t5b0xEIw08961bqc+E4=",
         "owner": "design-nexus",
         "repo": "nyx-control-center",
-        "rev": "fd90d4e677edc55acacf4075d881438f4eb69029",
+        "rev": "248372ec594249deb9d70941c36e7ae7ee881ab3",
         "type": "github"
       },
       "original": {
@@ -790,11 +791,11 @@
     "nyx-design": {
       "flake": false,
       "locked": {
-        "lastModified": 1794952635,
-        "narHash": "sha256-173XjxDJNKdXArQOTF4mkAxFt9qMMagysZSOjYJckJw=",
+        "lastModified": 1796184605,
+        "narHash": "sha256-OfFnR80HDrjo5awONQ+7Nw4wdzJqGJoh5rj1zNNY92M=",
         "owner": "design-nexus",
         "repo": "nyx-design",
-        "rev": "7e4a3a7400a925c68bf9e1916f482114308f323e",
+        "rev": "36e743d54191336156cf7fa1bad9131a9b32f8e8",
         "type": "github"
       },
       "original": {
@@ -838,11 +839,11 @@
     "nyx-files": {
       "flake": false,
       "locked": {
-        "lastModified": 1794956684,
-        "narHash": "sha256-YyvEXDdRFZWEdWR9r6wRqnUGWL0aYWWXDRiG4dkvimo=",
+        "lastModified": 1796805189,
+        "narHash": "sha256-KwUF6+alOMhzTs5Ubsax/hK5/QvCkjist/6usRZTXCU=",
         "owner": "design-nexus",
         "repo": "nyx-files",
-        "rev": "0e8e9c3368e3bf2ffaf626dfdd565b5b9525d1e5",
+        "rev": "02702657025953dd07b133cdcba3658d9f49184e",
         "type": "github"
       },
       "original": {
@@ -902,11 +903,11 @@
     "nyx-greeter": {
       "flake": false,
       "locked": {
-        "lastModified": 1794894838,
-        "narHash": "sha256-XfIwGJYQ1o3ntYljZu2yZxwGb3sPFBzSC+Bh9s5ylV0=",
+        "lastModified": 1796812622,
+        "narHash": "sha256-XBl5Q/hxTo0X1R6vN2WaTQqe1xOVspTGoLANLXPRMgY=",
         "owner": "design-nexus",
         "repo": "nyx-greeter",
-        "rev": "a8102b149945f0e0ad66ee06c0ea43f71d621926",
+        "rev": "80bae797eeda9cfaed6d7092209b25b77f97b9ed",
         "type": "github"
       },
       "original": {
@@ -1222,15 +1223,16 @@
     "nyx-settings": {
       "flake": false,
       "locked": {
-        "lastModified": 1795030761,
-        "narHash": "sha256-gnWrBCq8sb7XtCIsQ7onBFqNsCQfieB3KIwq3ctf/VI=",
+        "lastModified": 1796809995,
+        "narHash": "sha256-ck4cz5cfaut0YRGEbkqowPgKVuLxO7Rb1HUUDQJmeSM=",
         "owner": "design-nexus",
         "repo": "nyx-settings",
-        "rev": "f7b29bd35d7a54a406e41db9809542a892019223",
+        "rev": "1c1b14bf00a41c4ab63d6b914aaf5e8e71c77187",
         "type": "github"
       },
       "original": {
         "owner": "design-nexus",
+        "ref": "dev/nocturne",
         "repo": "nyx-settings",
         "type": "github"
       }
@@ -1302,11 +1304,11 @@
     "nyx-system": {
       "flake": false,
       "locked": {
-        "lastModified": 1795030476,
-        "narHash": "sha256-S5ZGMkGMkmWry4CNgVS3fa9+VIS5CB8D6IBlYHl4OXQ=",
+        "lastModified": 1796812655,
+        "narHash": "sha256-T6iE9MeqjEdnqnGDRcD3vCrnS58+sLtMCvwoz3VUrLA=",
         "owner": "design-nexus",
         "repo": "nyx-system",
-        "rev": "305d4bdc1cfdf6132848fd07e8797d972490e804",
+        "rev": "655cd29e63ba2861049eea3fe0e41f1e5133e7fa",
         "type": "github"
       },
       "original": {
