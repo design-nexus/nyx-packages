@@ -903,11 +903,11 @@
     "nyx-greeter": {
       "flake": false,
       "locked": {
-        "lastModified": 1796831111,
-        "narHash": "sha256-C3bhCfVJc+QEJCizLHt/G0qthPgpEXQVWHZJ9kY8TOg=",
+        "lastModified": 1796848494,
+        "narHash": "sha256-Rmd1C213YHtg3JMkwfWTmQnPHwOtm51gv5sxOGkH674=",
         "owner": "design-nexus",
         "repo": "nyx-greeter",
-        "rev": "64071a30fb2f13e444d62022f86b9339aa581858",
+        "rev": "2ea3fd96bcd43183a51a35abd0ceaa335782a1ea",
         "type": "github"
       },
       "original": {
