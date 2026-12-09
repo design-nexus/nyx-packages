@@ -791,6 +791,7 @@ in
           path = [
             config.system.build.nixos-rebuild
             config.nix.package
+            pkgs.curl
             # git and ssh-keygen check a stable update's release signature.
             pkgs.git
             pkgs.openssh
@@ -972,6 +973,7 @@ in
 
       (lib.mkIf cfg.prompt.enable {
         security.polkit.enable = true;
+        services.dbus.packages = [ nyxPkgs.nyx-prompt ];
         systemd.user.services.nyx-prompt = {
           description = "Nyx Administrator Prompt (polkit agent)";
           wantedBy = [ "graphical-session.target" ];

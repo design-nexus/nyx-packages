@@ -8,6 +8,7 @@
   src,
   quickshell,
   qt6,
+  kdePackages,
 }:
 nyx.buildApp {
   pname = "nyx-shell";
@@ -19,7 +20,7 @@ nyx.buildApp {
     substituteInPlace data/nyx-shell-qs.service \
       --replace-fail 'Environment=QML_IMPORT_PATH=%h/.local/share/nyx-shell/qml' \
         "Environment=QML_IMPORT_PATH=$out/share/nyx-shell/qml:/run/current-system/sw/share/nyx/qml:${qt6.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}
-    Environment=QT_PLUGIN_PATH=${qt6.qtmultimedia}/${qt6.qtbase.qtPluginPrefix}" \
+    Environment=QT_PLUGIN_PATH=${qt6.qtmultimedia}/${qt6.qtbase.qtPluginPrefix}:${qt6.qtimageformats}/${qt6.qtbase.qtPluginPrefix}:${kdePackages.kimageformats}/${qt6.qtbase.qtPluginPrefix}" \
       --replace-fail '/usr/bin/qs' '${quickshell}/bin/qs' \
       --replace-fail '%h/.local/share/nyx-shell/qml' "$out/share/nyx-shell/qml"
     # NixOS runs Quickshell from its store folder; trust that executable as the UI runtime.

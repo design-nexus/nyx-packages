@@ -18,6 +18,15 @@ nyx.buildApp {
     "nyx-prompt"
   ];
   buildInputs = [ gtk4-layer-shell ];
+  postInstall = ''
+    mkdir -p $out/share/dbus-1/services
+    cat > $out/share/dbus-1/services/org.gnome.keyring.SystemPrompter.service <<EOF
+    [D-BUS Service]
+    Name=org.gnome.keyring.SystemPrompter
+    Exec=$out/bin/nyx-prompt
+    SystemdService=nyx-prompt.service
+    EOF
+  '';
   meta = {
     description = "Nyx Administrator Prompt: NyxOS's polkit authentication agent";
     homepage = "https://github.com/design-nexus/nyx-greeter";
