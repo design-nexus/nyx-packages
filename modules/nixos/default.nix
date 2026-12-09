@@ -1105,7 +1105,6 @@ in
         environment.systemPackages = [
           pkgs.oo7
           pkgs.oo7-server
-          pkgs.oo7-portal
         ];
         systemd.packages = [
           pkgs.oo7-server
@@ -1114,6 +1113,7 @@ in
         systemd.user.services.oo7-daemon = {
           overrideStrategy = lib.mkDefault "asDropin";
           wantedBy = [ "default.target" ];
+          partOf = [ "graphical-session.target" ];
           unitConfig.ConditionUser = lib.mkDefault "!@system";
         };
         xdg.portal.extraPortals = [ pkgs.oo7-portal ];
