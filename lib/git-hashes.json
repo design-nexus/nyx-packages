@@ -8,6 +8,7 @@
   "git+https://github.com/design-nexus/nyx-core.git?rev=2e7937ebd156a1df7d92457f9a3b35aecfc22ac9#2e7937ebd156a1df7d92457f9a3b35aecfc22ac9": "sha256-8vJcot+L1m0XamZeN7JqmZzocvzkMYNVeku/9Gpxmn8=",
   "git+https://github.com/design-nexus/nyx-core.git?rev=344b15583175a0de74d8de1311cd528a6199da55#344b15583175a0de74d8de1311cd528a6199da55": "sha256-84Zo6hzq+JIQdC95iAqSgOok1r8s3HNOmnVyacdD+bY=",
   "git+https://github.com/design-nexus/nyx-core.git?rev=a258c315f056ac649586fdb55e98613056221411#a258c315f056ac649586fdb55e98613056221411": "sha256-EBu2wXRLiOmeiv0YnSbcGNIUIve+jwDT7FUdVAPMlXo=",
+  "git+https://github.com/design-nexus/nyx-design.git?rev=36e743d54191336156cf7fa1bad9131a9b32f8e8#36e743d54191336156cf7fa1bad9131a9b32f8e8": "sha256-OfFnR80HDrjo5awONQ+7Nw4wdzJqGJoh5rj1zNNY92M=",
   "git+https://github.com/design-nexus/nyx-design.git?rev=914b14ec5574ca04cbb985b571cfbfb0a42aae15#914b14ec5574ca04cbb985b571cfbfb0a42aae15": "sha256-CRkY/mkDk9bKJ5kjpmyl8E56YS+ld73Mbx4XHG+nas4=",
   "git+https://github.com/design-nexus/nyx-glimpse.git?rev=6f9f7325259bb05c2bc6a5eb1920ce6caed7aa82#6f9f7325259bb05c2bc6a5eb1920ce6caed7aa82": "sha256-uxrEpc4zI51yNi9eMNb0n/dfY/ZLWjbz3mRSwdhhJsE=",
   "git+https://github.com/design-nexus/nyx-passwords.git?rev=271eac96e166f1adceecc3e3c6c0dfde027ca522#271eac96e166f1adceecc3e3c6c0dfde027ca522": "sha256-qvUsV0SbYRIlGSmMgV0nZLi+y9a4gI2zmRzQT65kZzY=",
