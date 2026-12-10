@@ -486,11 +486,11 @@
     "nyx-accounts": {
       "flake": false,
       "locked": {
-        "lastModified": 1796812606,
-        "narHash": "sha256-eclPrAcWJtaRs34mhcuaneP6lqxQh3Nr07HrtLiJOes=",
+        "lastModified": 1796859640,
+        "narHash": "sha256-iKO9FyDgy/TmkbOYYn4JU3hzoBlbyKcpG/dS++ff8Xk=",
         "owner": "design-nexus",
         "repo": "nyx-accounts",
-        "rev": "8c1eb2157525d57815314728c3adfc171bbaaa06",
+        "rev": "aef69e7701b60f7dfefe5ed334492031941cfadc",
         "type": "github"
       },
       "original": {
@@ -598,11 +598,11 @@
     "nyx-bar": {
       "flake": false,
       "locked": {
-        "lastModified": 1796812979,
-        "narHash": "sha256-n93SknjcAh/tb1N91IpAXEo/XVnJfzaRz8iuJojEVZ8=",
+        "lastModified": 1796865378,
+        "narHash": "sha256-3G/Zk/7UwFE14mvCubyBRqdjqnW/L6Pw1n1WFinZHyQ=",
         "owner": "design-nexus",
         "repo": "nyx-bar",
-        "rev": "158e35aafd760cb30565c4e63479a6288fb7ee16",
+        "rev": "933ada68fdd9706e27add911363a2701f76af52d",
         "type": "github"
       },
       "original": {
@@ -903,11 +903,11 @@
     "nyx-greeter": {
       "flake": false,
       "locked": {
-        "lastModified": 1796852854,
-        "narHash": "sha256-QbrU0iK2+Y90+zU9VpU+9+eqVWl5U6reW509IZE10uw=",
+        "lastModified": 1796870139,
+        "narHash": "sha256-LNWMH++MzTCuwmnefKGB1CqQ7aifwXuUBoJjwEOWYqM=",
         "owner": "design-nexus",
         "repo": "nyx-greeter",
-        "rev": "564e27e953a61895128ba1a3fb6946c9eac97e78",
+        "rev": "1845d29ec79fad6c3488d28f149c43877e5ebdaf",
         "type": "github"
       },
       "original": {
